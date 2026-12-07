@@ -1,0 +1,674 @@
+/* ========================================================
+   Technical Notepad - Toolbar & Buttons
+   ======================================================== */
+#ep_technical_notepad_toolbar_group {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 4px;
+}
+
+#ep_technical_notepad_toolbar_group a {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  padding: 0 8px;
+  background: #1e293b;
+  color: #38bdf8;
+  border: 1px solid #334155;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-right: 2px;
+  text-decoration: none;
+  transition: all 0.15s ease-in-out;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  user-select: none;
+}
+
+#ep_technical_notepad_toolbar_group a:hover {
+  background: #0f172a;
+  color: #7dd3fc;
+  border-color: #38bdf8;
+  transform: translateY(-1px);
+}
+
+#ep_technical_notepad_toolbar_group a:active {
+  transform: translateY(0);
+}
+
+/* Button color highlights */
+#ep_tn_btn_markdown { color: #c084fc !important; }
+#ep_tn_btn_insert_xml { color: #38bdf8 !important; }
+#ep_tn_btn_format_xml { color: #7dd3fc !important; border-style: dashed !important; }
+#ep_tn_btn_insert_json { color: #fb923c !important; }
+#ep_tn_btn_insert_http { color: #2dd4bf !important; }
+#ep_tn_btn_insert_js { color: #facc15 !important; }
+#ep_tn_btn_format_js { color: #fef08a !important; border-style: dashed !important; }
+#ep_tn_btn_mermaid { color: #34d399 !important; }
+#ep_tn_btn_toggle_width { color: #a5f3fc !important; }
+
+/* Toolbar Pad Language / Syntax Selector */
+#ep_technical_notepad_toolbar_group .ep-tn-lang-select {
+  height: 26px;
+  padding: 0 6px;
+  margin-right: 2px;
+  background: #1e293b;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  cursor: pointer;
+  outline: none;
+  max-width: 142px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+#ep_technical_notepad_toolbar_group .ep-tn-lang-select:hover,
+#ep_technical_notepad_toolbar_group .ep-tn-lang-select:focus {
+  background: #0f172a;
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+
+#ep_technical_notepad_toolbar_group .ep-tn-lang-select optgroup,
+#ep_technical_notepad_toolbar_group .ep-tn-lang-select option {
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+#ep_tn_btn_preview_toggle.active,
+#ep_tn_btn_toggle_width.active {
+  background: #0369a1 !important;
+  color: #ffffff !important;
+  border-color: #38bdf8 !important;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.5);
+}
+
+/* ========================================================
+   Technical Notepad - Full Width Layout
+   ======================================================== */
+html.full-width-editor #outerdocbody,
+body.full-width-editor #outerdocbody,
+#editorcontainerbox.full-width-editor #outerdocbody {
+  max-width: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+}
+
+html.full-width-editor #outerdocbody iframe,
+body.full-width-editor #outerdocbody iframe,
+#editorcontainerbox.full-width-editor #outerdocbody iframe {
+  max-width: none !important;
+  width: 100% !important;
+}
+
+/* Prevent window/body scroll chaining so the screen never shifts */
+html, body, #padbody, #wrapper {
+  overflow: hidden !important;
+  height: 100vh !important;
+  max-height: 100vh !important;
+  overscroll-behavior: none !important;
+}
+
+/* ========================================================
+   Technical Notepad - Split-Screen Notepad Panel
+   ======================================================== */
+.ep-tn-preview-hidden {
+  display: none !important;
+}
+
+#ep_tn_preview_panel {
+  position: fixed;
+  top: 38px;
+  right: 0;
+  bottom: 0;
+  height: calc(100vh - 38px) !important;
+  max-height: calc(100vh - 38px) !important;
+  width: 50%;
+  background: #18181b;
+  color: #d4d4d8;
+  border-left: 2px solid #27272a;
+  display: flex;
+  flex-direction: column;
+  z-index: 9999;
+  box-shadow: -4px 0 20px rgba(0, 0, 0, 0.45);
+  font-family: 'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace;
+  overflow: hidden !important;
+  overscroll-behavior: contain !important;
+}
+
+/* Ensure full vertical height for editorcontainerbox */
+#editorcontainerbox {
+  height: calc(100vh - 38px) !important;
+  max-height: calc(100vh - 38px) !important;
+}
+
+/* Split layout on active preview */
+body.ep-tn-preview-active #editorcontainerbox {
+  width: 50% !important;
+  max-width: 50% !important;
+  flex: 1 1 auto !important;
+  height: calc(100vh - 38px) !important;
+  max-height: calc(100vh - 38px) !important;
+  overflow: hidden !important;
+  transition: width 0.2s ease;
+}
+
+body.ep-tn-preview-active #editorcontainer {
+  width: 100% !important;
+  height: 100% !important;
+  overflow: hidden !important;
+}
+
+body.ep-tn-preview-active iframe[name="ace_outer"] {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+body.ep-tn-preview-active #outerdocbody iframe,
+body.ep-tn-preview-active #outerdocbody > #innerdocbody {
+  max-width: none !important;
+}
+
+/* Panel Header (Minimalist Notepad Style) */
+.ep-tn-preview-toolbar {
+  height: 36px;
+  background: #27272a;
+  border-bottom: 1px solid #3f3f46;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.ep-tn-preview-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #f4f4f5;
+  letter-spacing: 0.5px;
+}
+
+.ep-tn-preview-badge {
+  background: #3f3f46;
+  color: #67e8f9;
+  font-size: 9px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 3px;
+  letter-spacing: 1px;
+  border: 1px solid #52525b;
+}
+
+.ep-tn-preview-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ep-tn-preview-actions button {
+  background: transparent;
+  border: 1px solid transparent;
+  color: #a1a1aa;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 2px 8px;
+  border-radius: 4px;
+  line-height: 1.2;
+  transition: all 0.15s ease;
+}
+
+.ep-tn-preview-actions button:hover {
+  background: #3f3f46;
+  color: #ffffff;
+  border-color: #52525b;
+}
+
+#ep_tn_preview_btn_close:hover {
+  background: #dc2626;
+  color: #ffffff;
+  border-color: #ef4444;
+}
+
+/* ========================================================
+   Notepad View (Plain text + Selective Block Rendering)
+   ======================================================== */
+.ep-tn-notepad-view {
+  flex: 1 1 0% !important;
+  min-height: 0 !important;
+  height: 100% !important;
+  overflow-y: scroll !important;
+  overflow-x: hidden !important;
+  overscroll-behavior-y: contain !important;
+  scrollbar-gutter: stable;
+  padding: 20px 24px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #e4e4e7;
+  white-space: pre-wrap;
+  word-break: break-word;
+
+  /* Firefox */
+  scrollbar-width: thin !important;
+  scrollbar-color: #52525b #18181b !important;
+}
+
+/* Sağ Panel Kaydırma Çubuğu (Görünür, Modern, Yüksek Kontrastlı) */
+.ep-tn-notepad-view::-webkit-scrollbar {
+  width: 10px !important;
+}
+.ep-tn-notepad-view::-webkit-scrollbar-track {
+  background: #18181b !important;
+  border-left: 1px solid #27272a !important;
+}
+.ep-tn-notepad-view::-webkit-scrollbar-thumb {
+  background: #52525b !important;
+  border-radius: 5px !important;
+  border: 2px solid #18181b !important;
+  min-height: 40px !important;
+}
+.ep-tn-notepad-view::-webkit-scrollbar-thumb:hover {
+  background: #71717a !important;
+}
+.ep-tn-notepad-view::-webkit-scrollbar-thumb:active {
+  background: #38bdf8 !important;
+}
+
+/* Stilsiz Düz Notepad Satırları */
+.tn-plain-line {
+  font-family: 'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace;
+  color: #d4d4d8;
+  white-space: pre-wrap;
+  margin: 0;
+  min-height: 1.2em;
+}
+
+/* Kendi Formatında Render Edilen Blok Kapsayıcısı */
+.tn-block-wrapper {
+  margin: 14px 0;
+  border-radius: 8px;
+  background: #101012;
+  border: 1px solid #27272a;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  display: flex !important;
+  flex-direction: column !important;
+  white-space: normal !important;
+}
+
+.tn-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  background: #18181b;
+  border-bottom: 1px solid #27272a;
+  user-select: none;
+  margin: 0 !important;
+  white-space: normal !important;
+}
+
+.tn-block-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tn-block-lang-label {
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: lowercase;
+  color: #94a3b8;
+}
+
+.tn-block-lang-select {
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: lowercase;
+  background: #27272a;
+  color: #e2e8f0;
+  border: 1px solid #3f3f46;
+  border-radius: 4px;
+  padding: 2px 6px;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.tn-block-lang-select:hover,
+.tn-block-lang-select:focus {
+  background: #3f3f46;
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+
+.tn-block-lang-select option {
+  background: #18181b;
+  color: #e2e8f0;
+}
+
+.tn-block-auto-badge {
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  background: rgba(56, 189, 248, 0.14);
+  color: #7dd3fc;
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.tn-block-title-badge {
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  background: #27272a;
+  color: #38bdf8;
+  padding: 1px 7px;
+  border-radius: 4px;
+  border: 1px solid #3f3f46;
+}
+
+.tn-block-header-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tn-btn-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #27272a;
+  border: 1px solid #3f3f46;
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  padding: 3px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  line-height: 1.2;
+}
+
+.tn-btn-action:hover {
+  background: #3f3f46;
+  color: #ffffff;
+  border-color: #52525b;
+}
+
+.tn-btn-mention {
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-weight: 800;
+  color: #38bdf8;
+  padding: 3px 7px;
+}
+
+.tn-btn-mention:hover {
+  color: #7dd3fc;
+  border-color: #38bdf8;
+}
+
+.tn-btn-copy .tn-icon-copy {
+  flex-shrink: 0;
+  stroke: currentColor;
+}
+
+.tn-btn-copy.copied {
+  color: #34d399 !important;
+  border-color: #059669 !important;
+  background: rgba(5, 150, 105, 0.2) !important;
+}
+
+.tn-block-body {
+  padding: 12px 16px;
+  overflow-x: auto;
+}
+
+/* 1. Markdown Bloğu Formatı */
+.tn-block-wrapper.type-markdown { border-left: 3px solid #c084fc; }
+.tn-block-wrapper.type-markdown .tn-block-lang-label { color: #c084fc; }
+.tn-block-markdown {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: #e4e4e7;
+  line-height: 1.6;
+  white-space: normal;
+}
+.tn-block-markdown h1,
+.tn-block-markdown h2,
+.tn-block-markdown h3 {
+  color: #ffffff;
+  font-weight: 700;
+  margin: 8px 0 6px 0;
+}
+.tn-block-markdown h1 { font-size: 18px; border-bottom: 1px solid #27272a; padding-bottom: 4px; }
+.tn-block-markdown h2 { font-size: 15px; border-bottom: 1px solid #1f1f23; padding-bottom: 3px; }
+.tn-block-markdown h3 { font-size: 13px; }
+.tn-block-markdown p { margin-bottom: 8px; }
+.tn-block-markdown ul, .tn-block-markdown ol { padding-left: 20px; margin-bottom: 8px; }
+.tn-block-markdown blockquote {
+  border-left: 3px solid #c084fc;
+  padding: 4px 10px;
+  margin: 6px 0;
+  background: #18181b;
+  color: #a1a1aa;
+}
+
+/* 2. XML Bloğu Formatı (Notepad++ XML Tools Görünümü) */
+.tn-block-wrapper.type-xml { border-left: 3px solid #38bdf8; }
+.tn-block-wrapper.type-xml .tn-block-lang-label { color: #38bdf8; }
+.tn-block-xml pre {
+  margin: 0;
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #f1f5f9;
+}
+.xml-tag { color: #38bdf8; font-weight: 600; }
+.xml-attr { color: #facc15; }
+.xml-val { color: #fb923c; }
+.xml-comment { color: #64748b; font-style: italic; }
+.xml-error { color: #ef4444; background: rgba(239, 68, 68, 0.1); padding: 4px 8px; border-radius: 4px; font-weight: 600; margin-bottom: 6px; }
+
+/* 3. JS Bloğu Formatı (Notepad++ JSTool Görünümü) */
+.tn-block-wrapper.type-js,
+.tn-block-wrapper.type-javascript { border-left: 3px solid #facc15; }
+.tn-block-wrapper.type-js .tn-block-lang-label,
+.tn-block-wrapper.type-javascript .tn-block-lang-label { color: #facc15; }
+.tn-block-js pre {
+  margin: 0;
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #f8fafc;
+}
+.js-kw { color: #c084fc; font-weight: 600; }
+.js-str { color: #4ade80; }
+.js-num { color: #fb923c; }
+.js-comment { color: #64748b; font-style: italic; }
+.js-error { color: #ef4444; background: rgba(239, 68, 68, 0.1); padding: 4px 8px; border-radius: 4px; font-weight: 600; margin-bottom: 6px; }
+
+/* 4. Mermaid Bloğu Formatı (Görsel SVG) */
+.tn-block-wrapper.type-mermaid { border-left: 3px solid #34d399; }
+.tn-block-wrapper.type-mermaid .tn-block-lang-label { color: #34d399; }
+.tn-block-mermaid .mermaid {
+  text-align: center;
+  background: transparent;
+  padding: 8px 0;
+}
+
+/* 5. JSON Bloğu Formatı */
+.tn-block-wrapper.type-json { border-left: 3px solid #fb923c; }
+.tn-block-wrapper.type-json .tn-block-lang-label,
+.tn-block-wrapper.type-json .tn-block-lang-select { color: #fb923c; }
+.json-error { color: #ef4444; background: rgba(239, 68, 68, 0.1); padding: 4px 8px; border-radius: 4px; font-weight: 600; margin-bottom: 6px; }
+
+/* 5b. HTTP Bloğu Formatı */
+.tn-block-wrapper.type-http { border-left: 3px solid #2dd4bf; }
+.tn-block-wrapper.type-http .tn-block-lang-label,
+.tn-block-wrapper.type-http .tn-block-lang-select { color: #2dd4bf; }
+
+/* 6. Gelecek Diller (Java, C# / .NET, Python, SQL, YAML, Bash vb.) */
+.tn-block-wrapper.type-code { border-left: 3px solid #94a3b8; }
+.tn-block-wrapper.type-code .tn-block-lang-label { color: #cbd5e1; }
+.tn-block-wrapper.type-xml .tn-block-lang-select { color: #38bdf8; }
+.tn-block-wrapper.type-js .tn-block-lang-select,
+.tn-block-wrapper.type-javascript .tn-block-lang-select { color: #facc15; }
+.tn-block-code pre {
+  margin: 0;
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #f1f5f9;
+}
+
+.tn-block-markdown pre {
+  background: #18181b;
+  border: 1px solid #27272a;
+  border-radius: 6px;
+  padding: 10px 12px;
+  overflow-x: auto;
+  margin: 8px 0;
+}
+
+.tn-block-markdown pre code {
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  background: transparent;
+  padding: 0;
+}
+
+/* ========================================================
+   Highlight.js Dark Theme (Preview Panel - XML, JSON, HTTP, JS, SQL...)
+   ======================================================== */
+.hljs {
+  background: transparent !important;
+  color: #e2e8f0;
+}
+.hljs-comment,
+.hljs-quote {
+  color: #64748b;
+  font-style: italic;
+}
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-template-tag,
+.hljs-doctype {
+  color: #c084fc;
+  font-weight: 600;
+}
+.hljs-string,
+.hljs-regexp,
+.hljs-template-variable,
+.hljs-subst {
+  color: #4ade80;
+}
+.hljs-number,
+.hljs-literal {
+  color: #fb923c;
+}
+.hljs-tag {
+  color: #94a3b8;
+}
+.hljs-name {
+  color: #38bdf8;
+  font-weight: 600;
+}
+.hljs-attr,
+.hljs-attribute,
+.hljs-property {
+  color: #facc15;
+}
+.hljs-built_in,
+.hljs-type,
+.hljs-class {
+  color: #2dd4bf;
+}
+.hljs-title,
+.hljs-section,
+.hljs-selector-id,
+.hljs-selector-class {
+  color: #60a5fa;
+  font-weight: 600;
+}
+.hljs-variable,
+.hljs-params,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-link {
+  color: #f472b6;
+}
+.hljs-meta {
+  color: #67e8f9;
+  font-weight: 600;
+}
+.hljs-operator,
+.hljs-punctuation {
+  color: #94a3b8;
+}
+.hljs-addition {
+  color: #4ade80;
+  background: rgba(34, 197, 94, 0.14);
+}
+.hljs-deletion {
+  color: #f87171;
+  background: rgba(239, 68, 68, 0.14);
+}
+.hljs-emphasis { font-style: italic; }
+.hljs-strong { font-weight: 700; }
+
+.ep-tn-preview-placeholder {
+  color: #52525b;
+  font-style: italic;
+  text-align: center;
+  padding-top: 50px;
+}
+
+/* ========================================================
+   Technical Notepad - Toast Notifications
+   ======================================================== */
+.ep-tn-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 100000;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-weight: 600;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: epTnSlideIn 0.25s ease-out;
+  transition: opacity 0.3s ease;
+}
+
+.ep-tn-toast-success { background: #064e3b; color: #34d399; border: 1px solid #059669; }
+.ep-tn-toast-error { background: #7f1d1d; color: #fca5a5; border: 1px solid #dc2626; }
+.ep-tn-toast-info { background: #1e293b; color: #38bdf8; border: 1px solid #0284c7; }
+
+@keyframes epTnSlideIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}

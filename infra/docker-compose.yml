@@ -1,0 +1,53 @@
+name: technical-notepad
+
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    image: technical-notepad:phase1
+    container_name: technical-notepad
+    tty: true
+    stdin_open: true
+    restart: unless-stopped
+    ports:
+      - "${DOCKER_COMPOSE_APP_PORT_PUBLISHED:-9001}:${DOCKER_COMPOSE_APP_PORT_TARGET:-9001}"
+    environment:
+      NODE_ENV: production
+      ADMIN_PASSWORD: "${DOCKER_COMPOSE_APP_ADMIN_PASSWORD:?Set DOCKER_COMPOSE_APP_ADMIN_PASSWORD}"
+      DEFAULT_PAD_TEXT: "${DOCKER_COMPOSE_APP_DEFAULT_PAD_TEXT:-Welcome to Technical Notepad!}"
+      DB_TYPE: postgres
+      DB_HOST: "${DOCKER_COMPOSE_POSTGRES_HOST:-postgres}"
+      DB_PORT: "${DOCKER_COMPOSE_POSTGRES_PORT:-5432}"
+      DB_NAME: "${DOCKER_COMPOSE_POSTGRES_DATABASE:-technical_notepad_postgres}"
+      DB_USER: "${DOCKER_COMPOSE_POSTGRES_USER:-technical_notepad_user}"
+      DB_PASS: "${DOCKER_COMPOSE_POSTGRES_PASSWORD:?Set DOCKER_COMPOSE_POSTGRES_PASSWORD}"
+      DISABLE_IP_LOGGING: "${DOCKER_COMPOSE_APP_DISABLE_IP_LOGGING:-false}"
+      TRUST_PROXY: "${DOCKER_COMPOSE_APP_TRUST_PROXY:-false}"
+    volumes:
+      - technical-notepad-var:/opt/etherpad-lite/var
+      - ../etherpad/local_plugins/ep_technical_notepad:/opt/etherpad-lite/local_plugins/ep_technical_notepad
+      - ../etherpad/local_plugins/ep_technical_notepad:/opt/etherpad-lite/src/plugin_packages/ep_technical_notepad
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: technical-notepad-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: "${DOCKER_COMPOSE_POSTGRES_DATABASE:-technical_notepad_postgres}"
+      POSTGRES_USER: "${DOCKER_COMPOSE_POSTGRES_USER:-technical_notepad_user}"
+      POSTGRES_PASSWORD: "${DOCKER_COMPOSE_POSTGRES_PASSWORD:?Set DOCKER_COMPOSE_POSTGRES_PASSWORD}"
+    volumes:
+      - technical-notepad-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DOCKER_COMPOSE_POSTGRES_USER:-technical_notepad_user} -d ${DOCKER_COMPOSE_POSTGRES_DATABASE:-technical_notepad_postgres}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  technical-notepad-var:
+  technical-notepad-postgres-data:

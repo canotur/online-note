@@ -1,0 +1,12 @@
+{
+  "name": "ep_technical_notepad",
+  "version": "0.1.0",
+  "description": "Technical Notepad features: highlight.js Syntax Highlighting (Editor & Preview), Code Formatters, Markdown & Mermaid Preview",
+  "dependencies": {},
+  "peerDependencies": {
+    "ep_etherpad-lite": ">=3.0.0"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

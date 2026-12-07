@@ -1,0 +1,67 @@
+# ==============================================================================
+# Environment & Secrets
+# ==============================================================================
+.env
+.env.*
+!.env.example
+!.env.default
+!.env.dev.default
+infra/.env
+credentials.json
+APIKEY.txt
+SESSIONKEY.txt
+*.key
+*.pem
+*.crt
+*.p12
+*.pfx
+
+# ==============================================================================
+# Etherpad Runtime, Local Config & Databases
+# ==============================================================================
+etherpad/settings.json
+!etherpad/settings.json.template
+!etherpad/settings.json.docker
+etherpad/var/*
+!etherpad/var/.gitignore
+*.db
+*.sqlite
+*.sqlite3
+dirty.db
+rusty.db
+
+# ==============================================================================
+# Dependencies & Build Artifacts
+# ==============================================================================
+node_modules/
+etherpad/src/plugin_packages/
+etherpad/src/templates/admin/
+etherpad/src/static/oidc/
+etherpad/src/test-results/
+playwright-report/
+dist/
+out/
+build/
+coverage/
+.nyc_output/
+.venv/
+__pycache__/
+*.pyc
+
+# ==============================================================================
+# Logs, OS & IDE Files
+# ==============================================================================
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.swo
+*~

@@ -1,0 +1,20 @@
+{
+  "parts": [
+    {
+      "name": "ep_technical_notepad",
+      "hooks": {
+        "eejsBlock_editbarMenuLeft": "ep_technical_notepad/index:eejsBlock_editbarMenuLeft",
+        "eejsBlock_afterEditbar": "ep_technical_notepad/index:eejsBlock_afterEditbar",
+        "eejsBlock_styles": "ep_technical_notepad/index:eejsBlock_styles",
+        "eejsBlock_scripts": "ep_technical_notepad/index:eejsBlock_scripts"
+      },
+      "client_hooks": {
+        "postToolbarInit": "ep_technical_notepad/static/js/index:postToolbarInit",
+        "postAceInit": "ep_technical_notepad/static/js/index:postAceInit",
+        "aceEditorCSS": "ep_technical_notepad/static/js/index:aceEditorCSS",
+        "aceEditEvent": "ep_technical_notepad/static/js/index:aceEditEvent",
+        "aceSetAuthorStyle": "ep_technical_notepad/static/js/index:aceSetAuthorStyle"
+      }
+    }
+  ]
+}

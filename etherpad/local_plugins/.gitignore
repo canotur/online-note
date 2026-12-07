@@ -1,0 +1,5 @@
+# ignore everything except tracked local plugins
+*
+!.gitignore
+!ep_technical_notepad/
+!ep_technical_notepad/**
